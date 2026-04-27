@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XILAMBO — Comunicação, Consultoria e Serviços</title>
+    <meta name="description" content="A XILAMBO capacita indivíduos e empresas a alcançar o seu potencial máximo no mundo digital através de soluções inovadoras e estratégias personalizadas em Moçambique." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        xi: {
+                            950: '#091e30',
+                            900: '#0f2d42',
+                            800: '#1a3e5c',
+                            700: '#1e4d70',
+                            600: '#245d87',
+                            500: '#2a6e9c',
+                            400: '#3d88b8',
+                            300: '#64a5cc',
+                            200: '#9dc6e0',
+                            100: '#cfe4f0',
+                            50:  '#eef6fb',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%':   { opacity: '0', transform: 'translateY(28px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        floatA: {
+                            '0%,100%': { transform: 'translateY(0px)' },
+                            '50%':     { transform: 'translateY(-10px)' },
+                        },
+                        floatB: {
+                            '0%,100%': { transform: 'translateY(0px)' },
+                            '50%':     { transform: 'translateY(-6px)' },
+                        },
+                        marqueeTicker: {
+                            '0%':   { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                    },
+                    animation: {
+                        'fade-up':  'fadeUp 0.65s ease-out forwards',
+                        'float-a':  'floatA 4s ease-in-out infinite',
+                        'float-b':  'floatB 4s ease-in-out infinite 2s',
+                        'float-c':  'floatA 4s ease-in-out infinite 1s',
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ── Scroll-triggered reveal ── */
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity .65s ease, transform .65s ease; }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* ── Stagger delays ── */
+        .delay-100 { transition-delay: .10s; }
+        .delay-200 { transition-delay: .20s; }
+        .delay-300 { transition-delay: .30s; }
+        .delay-400 { transition-delay: .40s; }
+
+        /* ── Accordion ── */
+        .acc-body  { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+        .acc-body.open { max-height: 300px; }
+        .acc-chevron { transition: transform .35s ease; }
+        .acc-chevron.open { transform: rotate(45deg); }
+
+        /* ── Navbar scroll shadow ── */
+        #navbar.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.10); }
+
+        /* ── Hero geometric clip ── */
+        .hero-bg { background: linear-gradient(135deg, #1a3e5c 0%, #091e30 100%); }
+        .hero-panel {
+            position: absolute; inset: 0 0 0 40%;
+            background: rgba(9,30,48,.55);
+            clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* ── Counter animation ── */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .count-anim { animation: countUp .5s ease forwards; }
+
+        /* ── Progress bar ── */
+        .progress-fill { transition: width 1.2s ease; }
+
+        /* ── Smooth underline hover ── */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: #245d87;
+            transition: width .25s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ── Service card hover lift ── */
+        .service-card { transition: transform .25s ease, box-shadow .25s ease; }
+        .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,62,92,.12); }
+
+        /* ── Stats card ── */
+        .stat-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); }
+    </style>
+</head>
+
+<body class="font-sans bg-white text-gray-900 antialiased">
+
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-18">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 bg-xi-800 rounded-lg flex items-center justify-center shadow-md">
+                    <span class="text-white font-black text-base leading-none">X</span>
+                </div>
+                <div>
+                    <span class="block text-xi-800 font-black text-lg tracking-widest uppercase leading-none">XILAMBO</span>
+                    <span class="block text-xi-500 text-[9px] font-semibold uppercase tracking-wider leading-none mt-0.5">Comunicação · Consultoria</span>
+                </div>
+            </a>
+
+            <!-- Desktop links -->
+            <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600">
+                <li><a href="#sobre"       class="nav-link hover:text-xi-800 transition-colors">Sobre</a></li>
+                <li><a href="#objectivos"  class="nav-link hover:text-xi-800 transition-colors">Objectivos</a></li>
+                <li><a href="#servicos"    class="nav-link hover:text-xi-800 transition-colors">Serviços</a></li>
+                <li><a href="#estrategias" class="nav-link hover:text-xi-800 transition-colors">Estratégias</a></li>
+                <li><a href="#projectos"   class="nav-link hover:text-xi-800 transition-colors">Projectos</a></li>
+            </ul>
+
+            <!-- CTA + Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="#contacto" class="hidden md:inline-flex items-center gap-2 bg-xi-800 hover:bg-xi-900 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow-md shadow-xi-900/20">
+                    Contacto
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <button id="hamburger" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" aria-label="Menu">
+                    <svg id="ico-open"  width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg id="ico-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 py-4 pb-5">
+            <ul class="flex flex-col gap-1 text-sm font-medium text-gray-700 mb-4">
+                <li><a href="#sobre"       class="block px-2 py-2.5 rounded-lg hover:bg-xi-50 hover:text-xi-800 transition-colors">Sobre</a></li>
+                <li><a href="#objectivos"  class="block px-2 py-2.5 rounded-lg hover:bg-xi-50 hover:text-xi-800 transition-colors">Objectivos</a></li>
+                <li><a href="#servicos"    class="block px-2 py-2.5 rounded-lg hover:bg-xi-50 hover:text-xi-800 transition-colors">Serviços</a></li>
+                <li><a href="#estrategias" class="block px-2 py-2.5 rounded-lg hover:bg-xi-50 hover:text-xi-800 transition-colors">Estratégias</a></li>
+                <li><a href="#projectos"   class="block px-2 py-2.5 rounded-lg hover:bg-xi-50 hover:text-xi-800 transition-colors">Projectos</a></li>
+            </ul>
+            <a href="#contacto" class="flex items-center justify-center gap-2 bg-xi-800 text-white text-sm font-bold px-5 py-3 rounded-full">
+                Contacto
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center overflow-hidden hero-bg pt-16">
+
+    <!-- Geometric overlay -->
+    <div class="hero-panel hidden lg:block"></div>
+
+    <!-- Decorative rings -->
+    <div class="absolute top-16 right-[12%] w-72 h-72 border border-white/8 rounded-full"></div>
+    <div class="absolute top-28 right-[18%] w-44 h-44 border border-white/6 rounded-full"></div>
+    <div class="absolute bottom-[8%] left-[6%] w-48 h-48 border border-white/6 rotate-12 rounded-2xl"></div>
+    <div class="absolute bottom-[18%] left-[14%] w-24 h-24 border border-white/8 rotate-6 rounded-xl"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-24 lg:py-32">
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+            <!-- Left: Copy -->
+            <div class="text-white animate-fade-up">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/15 rounded-full px-4 py-1.5 mb-8 text-sm font-medium backdrop-blur-sm">
+                    <span class="w-2 h-2 bg-xi-300 rounded-full animate-pulse"></span>
+                    Comunicação · Consultoria · Serviços
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.08] mb-7 tracking-tight">
+                    Conectando<br>
+                    <span class="text-xi-300">Ideias</span> ao<br>
+                    Mundo Digital
+                </h1>
+
+                <p class="text-white/75 text-lg leading-relaxed mb-10 max-w-lg">
+                    Capacitamos indivíduos e empresas a alcançar o seu potencial máximo no mundo digital, através de soluções inovadoras e estratégias personalizadas que geram impacto real.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#servicos" class="inline-flex items-center gap-2.5 bg-white text-xi-800 font-bold px-7 py-3.5 rounded-full hover:bg-xi-50 transition-colors shadow-xl shadow-black/20">
+                        Nossos Serviços
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#contacto" class="inline-flex items-center gap-2.5 border border-white/25 text-white font-semibold px-7 py-3.5 rounded-full hover:bg-white/10 transition-colors backdrop-blur-sm">
+                        Fale Connosco
+                    </a>
+                </div>
+
+                <!-- Trusted by badges -->
+                <div class="mt-12 flex items-center gap-4">
+                    <div class="flex -space-x-2">
+                        <div class="w-9 h-9 rounded-full bg-xi-600 border-2 border-white/20 flex items-center justify-center text-white text-xs font-bold">A</div>
+                        <div class="w-9 h-9 rounded-full bg-xi-500 border-2 border-white/20 flex items-center justify-center text-white text-xs font-bold">B</div>
+                        <div class="w-9 h-9 rounded-full bg-xi-400 border-2 border-white/20 flex items-center justify-center text-white text-xs font-bold">C</div>
+                        <div class="w-9 h-9 rounded-full bg-xi-300 border-2 border-white/20 flex items-center justify-center text-xi-900 text-xs font-bold">D</div>
+                    </div>
+                    <p class="text-white/60 text-sm">Confiado por empresas e<br>indivíduos em Moçambique</p>
+                </div>
+            </div>
+
+            <!-- Right: Floating cards -->
+            <div class="relative hidden lg:flex justify-center items-center h-96">
+
+                <!-- Card: Missão -->
+                <div class="animate-float-a absolute top-0 left-0 bg-white rounded-2xl p-5 shadow-2xl w-60 z-20">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 bg-xi-800 rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Missão</span>
+                    </div>
+                    <p class="text-sm text-gray-800 font-semibold leading-snug">Capacitar no mundo digital com soluções inovadoras</p>
+                    <div class="mt-3 pt-3 border-t border-gray-100 flex items-center gap-1.5">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full"></div>
+                        <span class="text-[11px] text-gray-500">Inovação contínua</span>
+                    </div>
+                </div>
+
+                <!-- Card: Impact -->
+                <div class="animate-float-b absolute bottom-0 right-0 bg-white rounded-2xl p-5 shadow-2xl w-52 z-20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Impacto</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                    </div>
+                    <div class="text-4xl font-black text-xi-800 leading-none">6+</div>
+                    <div class="text-xs text-gray-500 mt-1 mb-3">Serviços especializados</div>
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-[10px] text-gray-400">
+                            <span>Qualidade</span><span>95%</span>
+                        </div>
+                        <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                            <div class="progress-fill h-full bg-xi-800 rounded-full w-0" data-width="95%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Services (center) -->
+                <div class="animate-float-c absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-xi-800 rounded-2xl p-5 shadow-2xl text-white w-48 z-10">
+                    <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-3">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    </div>
+                    <div class="text-2xl font-black leading-none">100%</div>
+                    <div class="text-xs text-white/70 mt-1">Comprometidos com a excelência em cada projecto</div>
+                    <div class="mt-3 flex gap-1">
+                        <div class="flex-1 h-1 bg-white/30 rounded-full"></div>
+                        <div class="flex-1 h-1 bg-white rounded-full"></div>
+                        <div class="flex-1 h-1 bg-white/50 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50 z-10">
+        <span class="text-xs font-medium tracking-wider uppercase">Explorar</span>
+        <div class="w-5 h-8 border border-white/30 rounded-full flex items-start justify-center pt-1.5">
+            <div class="w-1 h-2 bg-white/60 rounded-full animate-bounce"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SOBRE — Missão / Valores / Propósito
+════════════════════════════════════════════ -->
+<section id="sobre" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+            <!-- Left: Text + Accordion -->
+            <div>
+                <div class="reveal">
+                    <span class="inline-block text-xi-600 text-xs font-bold uppercase tracking-[.2em] mb-4">Sobre a XILAMBO</span>
+                    <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-gray-900 leading-[1.1] mb-6">
+                        A Sua Empresa<br>
+                        <span class="text-xi-800">Compreendida.</span><br>
+                        A Nossa Abordagem
+                    </h2>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-10">
+                        Muitas empresas ficam limitadas pelas próprias ferramentas criadas para as potenciar. Na XILAMBO, começamos por compreender genuinamente as suas necessidades e desafios, garantindo que cada solução trabalha a seu favor.
+                    </p>
+                </div>
+
+                <!-- Accordion -->
+                <div class="space-y-3 reveal delay-200">
+                    <!-- Missão -->
+                    <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                        <button class="acc-btn w-full flex items-center justify-between gap-3 p-5 text-left hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-xi-800 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                </div>
+                                <span class="font-bold text-gray-900">Missão</span>
+                            </div>
+                            <svg class="acc-chevron shrink-0 w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                        </button>
+                        <div class="acc-body open">
+                            <p class="px-5 pb-5 pt-1 text-sm text-gray-600 leading-relaxed">
+                                Capacitar indivíduos e empresas a alcançar o seu potencial máximo no mundo digital. Através da criação de soluções inovadoras e estratégias personalizadas, com vista a destacarem-se num ambiente multimédia em constante mudança.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Valores -->
+                    <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                        <button class="acc-btn w-full flex items-center justify-between gap-3 p-5 text-left hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-xi-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                                <span class="font-bold text-gray-900">Valores</span>
+                            </div>
+                            <svg class="acc-chevron shrink-0 w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                        </button>
+                        <div class="acc-body">
+                            <p class="px-5 pb-5 pt-1 text-sm text-gray-600 leading-relaxed">
+                                Inovação, qualidade superior de produtos e serviços, colaboração interna e com parceiros, integridade em todas as interações, e flexibilidade para nos adaptarmos às mudanças rápidas do cenário digital.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Propósito -->
+                    <div class="border border-gray-200 rounded-2xl overflow-hidden">
+                        <button class="acc-btn w-full flex items-center justify-between gap-3 p-5 text-left hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-xi-500 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                                </div>
+                                <span class="font-bold text-gray-900">Propósito</span>
+                            </div>
+                            <svg class="acc-chevron shrink-0 w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                        </button>
+                        <div class="acc-body">
+                            <p class="px-5 pb-5 pt-1 text-sm text-gray-600 leading-relaxed">
+                                Ser a ponte entre ideias e resultados no espaço digital, através de: Consultoria e Treinamento, Produção de Vídeos, Edição e Pós-produção, Animação e Design Gráfico, Desenvolvimento Web, e Gestão e Distribuição de Conteúdo Digital.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Visual card grid -->
+            <div class="reveal delay-300">
+                <div class="bg-xi-50 rounded-3xl p-8 relative overflow-hidden">
+                    <!-- Decorative shapes -->
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-xi-100 rounded-bl-[4rem] -translate-y-1/4 translate-x-1/4"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 bg-xi-100 rounded-tr-3xl translate-y-1/4 -translate-x-1/4"></div>
+
+                    <!-- Logo block -->
+                    <div class="relative text-center mb-8">
+                        <div class="w-20 h-20 bg-xi-800 rounded-3xl flex items-center justify-center mx-auto mb-4 shadow-xl shadow-xi-900/30">
+                            <span class="text-white text-4xl font-black">X</span>
+                        </div>
+                        <h3 class="text-xl font-black text-xi-800">XILAMBO</h3>
+                        <p class="text-xs text-xi-600 mt-1 font-medium">Comunicação, Consultoria e Serviços</p>
+                    </div>
+
+                    <!-- Stats row -->
+                    <div class="grid grid-cols-3 gap-3 mb-5">
+                        <div class="bg-white rounded-2xl p-4 text-center shadow-sm">
+                            <div class="text-2xl font-black text-xi-800">6+</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5 font-medium">Serviços</div>
+                        </div>
+                        <div class="bg-xi-800 rounded-2xl p-4 text-center shadow-sm">
+                            <div class="text-2xl font-black text-white">MZ</div>
+                            <div class="text-[11px] text-xi-200 mt-0.5 font-medium">Moçambique</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 text-center shadow-sm">
+                            <div class="text-2xl font-black text-xi-800">∞</div>
+                            <div class="text-[11px] text-gray-500 mt-0.5 font-medium">Impacto</div>
+                        </div>
+                    </div>
+
+                    <!-- Checklist -->
+                    <div class="relative space-y-2.5">
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-3.5 shadow-sm">
+                            <div class="w-7 h-7 bg-emerald-100 rounded-lg flex items-center justify-center shrink-0">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">Soluções inovadoras e personalizadas</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-3.5 shadow-sm">
+                            <div class="w-7 h-7 bg-emerald-100 rounded-lg flex items-center justify-center shrink-0">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">Equipa experiente e dedicada</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-3.5 shadow-sm">
+                            <div class="w-7 h-7 bg-emerald-100 rounded-lg flex items-center justify-center shrink-0">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">Tecnologia de ponta disponível</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-3.5 shadow-sm">
+                            <div class="w-7 h-7 bg-emerald-100 rounded-lg flex items-center justify-center shrink-0">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                            </div>
+                            <span class="text-sm font-medium text-gray-700">Projectos práticos e colaborativos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     OBJECTIVOS
+════════════════════════════════════════════ -->
+<section id="objectivos" class="py-24 lg:py-32 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="text-center mb-16 reveal">
+            <span class="inline-block text-xi-600 text-xs font-bold uppercase tracking-[.2em] mb-4">Principais Objectivos</span>
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-gray-900 mb-5">O Que Nos Move</h2>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto leading-relaxed">
+                Três pilares fundamentais que orientam todo o nosso trabalho e o nosso compromisso com a excelência digital.
+            </p>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+
+            <!-- Habilidades -->
+            <div class="reveal delay-100 service-card bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+                <div class="w-14 h-14 bg-xi-50 rounded-2xl flex items-center justify-center mb-6">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <div class="inline-block bg-xi-50 text-xi-700 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">Habilidades</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 leading-snug">Desenvolvimento de Habilidades Técnicas</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Fornecer conhecimentos práticos e técnicos em produção de vídeo, edição, design gráfico, som, animação, efeitos visuais e outras tecnologias audiovisuais.
+                </p>
+                <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 text-xi-700 text-sm font-semibold">
+                    <span>Saber mais</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+
+            <!-- Ferramentas (featured) -->
+            <div class="reveal delay-200 service-card bg-xi-800 rounded-3xl p-8 shadow-xl shadow-xi-900/30 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                <div class="relative">
+                    <div class="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
+                    <div class="inline-block bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">Ferramentas</div>
+                    <h3 class="text-xl font-bold text-white mb-3 leading-snug">Domínio de Ferramentas Digitais</h3>
+                    <p class="text-white/75 text-sm leading-relaxed">
+                        Capacitar os formandos a utilizar software e hardware relevantes para a produção audiovisual, incluindo softwares de edição de vídeo, animação e design gráfico.
+                    </p>
+                    <div class="mt-6 pt-5 border-t border-white/15 flex items-center gap-2 text-xi-200 text-sm font-semibold">
+                        <span>Saber mais</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Criatividade -->
+            <div class="reveal delay-300 service-card bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+                <div class="w-14 h-14 bg-xi-50 rounded-2xl flex items-center justify-center mb-6">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <div class="inline-block bg-xi-50 text-xi-700 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">Criatividade</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 leading-snug">Exploração Criativa</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Estimular a criatividade e a expressão artística dos formandos, incentivando-os a criar conteúdo audiovisual original e envolvente para públicos diversos.
+                </p>
+                <div class="mt-6 pt-5 border-t border-gray-100 flex items-center gap-2 text-xi-700 text-sm font-semibold">
+                    <span>Saber mais</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SERVIÇOS
+════════════════════════════════════════════ -->
+<section id="servicos" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+            <div class="reveal max-w-2xl">
+                <span class="inline-block text-xi-600 text-xs font-bold uppercase tracking-[.2em] mb-4">Produtos e Serviços</span>
+                <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-gray-900 leading-[1.1]">
+                    Especialização para<br>o Seu Negócio
+                </h2>
+            </div>
+            <div class="reveal delay-200">
+                <p class="text-gray-500 text-base leading-relaxed max-w-md">
+                    Com mais de uma década de experiência combinada em CRM digital e audiovisual, guiamos empresas e indivíduos pelas transformações digitais mais complexas.
+                </p>
+            </div>
+        </div>
+
+        <!-- Services list -->
+        <div class="space-y-6">
+
+            <!-- Service 1: Consultoria -->
+            <div class="reveal service-card rounded-3xl border border-gray-100 p-8 lg:p-10 grid lg:grid-cols-3 gap-8 items-center hover:border-xi-200">
+                <div class="lg:col-span-2">
+                    <div class="flex items-start gap-5">
+                        <div class="w-14 h-14 bg-xi-800 rounded-2xl flex items-center justify-center shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Consultoria e Treinamento</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Soluções abrangentes para optimizar a produção e entrega de conteúdo multimédia. Combinando experiência técnica e criativa, capacitamos indivíduos e empresas a dominar as ferramentas essenciais da produção audiovisual. Oferecemos orientação personalizada desde a pré-produção até à pós-produção.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 lg:justify-end">
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Pré-produção</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Treinamento</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Estratégia</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Pós-produção</span>
+                </div>
+            </div>
+
+            <!-- Service 2: Audiovisual -->
+            <div class="reveal delay-100 service-card rounded-3xl border border-gray-100 p-8 lg:p-10 grid lg:grid-cols-3 gap-8 items-center hover:border-xi-200">
+                <div class="lg:col-span-2">
+                    <div class="flex items-start gap-5">
+                        <div class="w-14 h-14 bg-xi-600 rounded-2xl flex items-center justify-center shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Produção Audiovisual</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Damos vida a histórias e conceitos por meio de uma combinação hábil de imagens e sons. Com um olhar criativo e técnico, transformamos ideias em conteúdo visual envolvente. Desde a concepção até à pós-produção, a nossa equipa coordena cada etapa do processo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 lg:justify-end">
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Produção de Vídeo</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Edição</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Animação</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Design Gráfico</span>
+                </div>
+            </div>
+
+            <!-- Service 3: Digital -->
+            <div class="reveal delay-200 service-card rounded-3xl border border-gray-100 p-8 lg:p-10 grid lg:grid-cols-3 gap-8 items-center hover:border-xi-200">
+                <div class="lg:col-span-2">
+                    <div class="flex items-start gap-5">
+                        <div class="w-14 h-14 bg-xi-500 rounded-2xl flex items-center justify-center shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Desenvolvimento e Gestão de Ferramentas Digitais</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">
+                                Domínio das mais avançadas ferramentas digitais para criar soluções inovadoras e eficazes. Utilizamos estas ferramentas com maestria para atender às demandas em constante evolução da indústria digital e garantir impacto significativo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 lg:justify-end">
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Desenvolvimento Web</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Gestão Digital</span>
+                    <span class="bg-xi-50 text-xi-700 text-xs font-semibold px-3 py-1.5 rounded-full">Distribuição de Conteúdo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     ESTRATÉGIAS
+════════════════════════════════════════════ -->
+<section id="estrategias" class="py-24 lg:py-32 bg-xi-950 text-white overflow-hidden relative">
+    <!-- Decorative elements -->
+    <div class="absolute top-0 left-0 w-80 h-80 bg-xi-800/40 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-xi-800/30 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <div class="text-center mb-16 reveal">
+            <span class="inline-block text-xi-300 text-xs font-bold uppercase tracking-[.2em] mb-4">Estratégias</span>
+            <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-white mb-5">Para Aumento de Desempenho</h2>
+            <p class="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
+                As nossas estratégias são construídas sobre três pilares que garantem resultados excepcionais para cada cliente.
+            </p>
+        </div>
+
+        <!-- Strategy cards -->
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- Strategy 1 -->
+            <div class="reveal delay-100 stat-card rounded-3xl p-8 text-center">
+                <div class="w-20 h-20 bg-xi-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <rect x="2" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="8" height="8" rx="1"/><rect x="2" y="13" width="8" height="8" rx="1"/><path d="M14 17h8M18 13v8"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-4">Abordagem Técnica e Criativa</h3>
+                <p class="text-white/60 text-sm leading-relaxed">
+                    A nossa abordagem técnica e criativa resulta em criações que cativam e inspiram. O nosso histórico reflete a capacidade de produzir projectos que deixam uma impressão duradoura no público.
+                </p>
+            </div>
+
+            <!-- Strategy 2 (featured) -->
+            <div class="reveal delay-200 bg-xi-800 border border-xi-700 rounded-3xl p-8 text-center shadow-2xl">
+                <div class="w-20 h-20 bg-xi-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="inline-block bg-xi-600/50 text-xi-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">Destaque</div>
+                <h3 class="text-lg font-bold text-white mb-4">Equipa Experiente e Dedicada</h3>
+                <p class="text-white/70 text-sm leading-relaxed">
+                    A nossa equipa experiente e dedicada traz habilidades técnicas e criativas para cada projecto, garantindo resultados de qualidade superior. Com conhecimento profundo e paixão pelo trabalho, estamos preparados para enfrentar qualquer desafio.
+                </p>
+            </div>
+
+            <!-- Strategy 3 -->
+            <div class="reveal delay-300 stat-card rounded-3xl p-8 text-center">
+                <div class="w-20 h-20 bg-xi-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-4">Alcance e Impacto Duradouro</h3>
+                <p class="text-white/60 text-sm leading-relaxed">
+                    Por meio de criatividade visual e técnica, o nosso alcance estende-se a públicos diversos, conectando-se de maneira profunda e emocional. Cada projecto reflete a nossa dedicação em criar impacto duradouro.
+                </p>
+            </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
+            <div class="text-center">
+                <div class="text-4xl font-black text-white mb-1" data-count="6">0</div>
+                <div class="text-xi-300 text-sm font-medium">Serviços Especializados</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-white mb-1" data-count="100">0</div>
+                <div class="text-xi-300 text-sm font-medium">% Comprometidos</div>
+            </div>
+            <div class="text-4xl font-black text-white mb-1 text-center">
+                <div data-count="3">0</div>
+                <div class="text-xi-300 text-sm font-medium">Pilares Estratégicos</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-white mb-1" data-count="360">0</div>
+                <div class="text-xi-300 text-sm font-medium">° Abordagem Digital</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     PROJECTOS
+════════════════════════════════════════════ -->
+<section id="projectos" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+            <!-- Left: content -->
+            <div>
+                <div class="reveal">
+                    <span class="inline-block text-xi-600 text-xs font-bold uppercase tracking-[.2em] mb-4">Venha Fazer Diferença</span>
+                    <h2 class="text-3xl lg:text-4xl xl:text-5xl font-black text-gray-900 leading-[1.1] mb-6">
+                        Projectos Práticos<br>
+                        <span class="text-xi-800">e Colaborativos</span>
+                    </h2>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-10">
+                        Temos uma abordagem prática, onde os formandos têm a chance de trabalhar em projectos reais desde o início, acompanhando as tendências emergentes na indústria.
+                    </p>
+                </div>
+
+                <div class="space-y-7 reveal delay-200">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 bg-xi-50 rounded-2xl flex items-center justify-center shrink-0 mt-0.5">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1.5">Projectos Reais desde o Início</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">
+                                Os formandos trabalham em projectos reais desde o primeiro dia. Acompanhamos tendências emergentes como realidade virtual, realidade aumentada e novas formas de distribuição de conteúdo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 bg-xi-50 rounded-2xl flex items-center justify-center shrink-0 mt-0.5">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1.5">Tecnologia e Equipamento de Ponta</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">
+                                Câmeras de alta resolução, softwares de edição avançados, equipamentos de iluminação profissional e estúdios com telas verdes para formação de excelência.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 bg-xi-50 rounded-2xl flex items-center justify-center shrink-0 mt-0.5">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1.5">Portfólios Robustos e Carreira Sólida</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">
+                                As ferramentas e metodologias utilizadas capacitam os formandos a adquirir habilidades práticas relevantes para a indústria e construir portfólios que abrem portas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: image grid placeholders -->
+            <div class="reveal delay-300 grid grid-cols-2 gap-4">
+                <!-- Top: wide -->
+                <div class="col-span-2 bg-xi-50 rounded-3xl h-52 flex flex-col items-center justify-center gap-3 border-2 border-dashed border-xi-200">
+                    <div class="w-14 h-14 bg-xi-100 rounded-2xl flex items-center justify-center">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a3e5c" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-sm font-semibold text-xi-700">Formação em Estúdio Profissional</p>
+                        <p class="text-xs text-xi-400 mt-0.5">Equipamento de ponta disponível</p>
+                    </div>
+                </div>
+
+                <!-- Bottom left -->
+                <div class="bg-xi-800 rounded-3xl h-44 flex flex-col items-center justify-center gap-3">
+                    <div class="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+                        </svg>
+                    </div>
+                    <div class="text-center px-4">
+                        <p class="text-sm font-semibold text-white">Produção Audiovisual</p>
+                        <p class="text-xs text-xi-300 mt-0.5">Telas verdes & câmeras HD</p>
+                    </div>
+                </div>
+
+                <!-- Bottom right -->
+                <div class="bg-xi-600 rounded-3xl h-44 flex flex-col items-center justify-center gap-3">
+                    <div class="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                    </div>
+                    <div class="text-center px-4">
+                        <p class="text-sm font-semibold text-white">Tecnologia Digital</p>
+                        <p class="text-xs text-xi-200 mt-0.5">Softwares avançados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════ -->
+<section class="py-24 lg:py-32 hero-bg relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-8 left-1/4 w-64 h-64 border border-white rounded-full"></div>
+        <div class="absolute bottom-8 right-1/4 w-48 h-48 border border-white rounded-full"></div>
+        <div class="absolute top-1/2 right-8 w-32 h-32 border border-white rotate-45 rounded-xl"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <span class="inline-block text-xi-300 text-xs font-bold uppercase tracking-[.2em] mb-6">Próximo Passo</span>
+        <h2 class="text-3xl lg:text-5xl font-black text-white leading-tight mb-6">
+            O Seu Próximo Passo em<br>
+            Direção ao <span class="text-xi-300">Sucesso Digital</span>
+        </h2>
+        <p class="text-white/70 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+            Pronto para transformar as suas ideias em resultados concretos? Reserve uma sessão de descoberta com a nossa equipa e explore todo o potencial do mundo digital.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#contacto" class="inline-flex items-center gap-2.5 bg-white text-xi-800 font-bold px-8 py-4 rounded-full hover:bg-xi-50 transition-colors shadow-2xl shadow-black/30 text-base">
+                Agendar Consultoria
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="mailto:info@xilambo.co.mz" class="inline-flex items-center gap-2.5 border border-white/30 text-white font-semibold px-8 py-4 rounded-full hover:bg-white/10 transition-colors text-base backdrop-blur-sm">
+                Enviar Email
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER / CONTACTO
+════════════════════════════════════════════ -->
+<footer id="contacto" class="bg-xi-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Main footer -->
+        <div class="py-16 lg:py-20 grid md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+
+            <!-- Brand col -->
+            <div class="lg:col-span-5">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                        <span class="text-xi-800 text-xl font-black">X</span>
+                    </div>
+                    <div>
+                        <div class="text-white font-black text-lg tracking-widest uppercase leading-none">XILAMBO</div>
+                        <div class="text-xi-400 text-[10px] font-semibold uppercase tracking-wider mt-0.5">Comunicação, Consultoria e Serviços</div>
+                    </div>
+                </div>
+                <p class="text-xi-400 text-sm leading-relaxed max-w-sm mb-8">
+                    Capacitamos indivíduos e empresas a alcançar o seu potencial máximo no mundo digital, através de soluções inovadoras e estratégias personalizadas.
+                </p>
+                <!-- Contact info -->
+                <div class="space-y-3">
+                    <a href="https://www.xilambo.co.mz" target="_blank" rel="noopener" class="flex items-center gap-3 text-xi-300 hover:text-white transition-colors text-sm group">
+                        <div class="w-8 h-8 bg-xi-800 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-xi-700 transition-colors">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        www.xilambo.co.mz
+                    </a>
+                    <a href="mailto:info@xilambo.co.mz" class="flex items-center gap-3 text-xi-300 hover:text-white transition-colors text-sm group">
+                        <div class="w-8 h-8 bg-xi-800 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-xi-700 transition-colors">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        info@xilambo.co.mz
+                    </a>
+                    <a href="tel:+258868584188" class="flex items-center gap-3 text-xi-300 hover:text-white transition-colors text-sm group">
+                        <div class="w-8 h-8 bg-xi-800 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-xi-700 transition-colors">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        +258 868 584 188
+                    </a>
+                </div>
+            </div>
+
+            <!-- Serviços -->
+            <div class="lg:col-span-3">
+                <h4 class="text-white text-xs font-bold uppercase tracking-[.2em] mb-6">Serviços</h4>
+                <ul class="space-y-3 text-sm text-xi-400">
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Consultoria e Treinamento</a></li>
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Produção Audiovisual</a></li>
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Edição e Pós-produção</a></li>
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Animação e Design Gráfico</a></li>
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Desenvolvimento Web</a></li>
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Gestão de Conteúdo Digital</a></li>
+                </ul>
+            </div>
+
+            <!-- Links -->
+            <div class="lg:col-span-2">
+                <h4 class="text-white text-xs font-bold uppercase tracking-[.2em] mb-6">Empresa</h4>
+                <ul class="space-y-3 text-sm text-xi-400">
+                    <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                    <li><a href="#objectivos" class="hover:text-white transition-colors">Objectivos</a></li>
+                    <li><a href="#estrategias" class="hover:text-white transition-colors">Estratégias</a></li>
+                    <li><a href="#projectos" class="hover:text-white transition-colors">Projectos</a></li>
+                    <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- CTA box -->
+            <div class="lg:col-span-2">
+                <div class="bg-xi-800 rounded-2xl p-6">
+                    <h4 class="text-white font-bold text-sm mb-2">Pronto para começar?</h4>
+                    <p class="text-xi-300 text-xs leading-relaxed mb-4">Agende uma consulta gratuita com a nossa equipa.</p>
+                    <a href="mailto:info@xilambo.co.mz" class="flex items-center justify-center gap-2 bg-white text-xi-800 text-xs font-bold px-4 py-2.5 rounded-full hover:bg-xi-50 transition-colors">
+                        Contactar
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="border-t border-xi-900 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xi-600 text-xs">© 2025 XILAMBO. Todos os direitos reservados. Moçambique.</p>
+            <div class="flex items-center gap-5 text-xs text-xi-600">
+                <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-white transition-colors">Termos</a>
+                <a href="#" class="hover:text-white transition-colors">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+    /* ── Mobile menu ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const icoOpen  = document.getElementById('ico-open');
+    const icoClose = document.getElementById('ico-close');
+
+    hamburger.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        icoOpen.classList.toggle('hidden',  !isHidden);
+        icoClose.classList.toggle('hidden',  isHidden);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            icoOpen.classList.remove('hidden');
+            icoClose.classList.add('hidden');
+        });
+    });
+
+    /* ── Navbar scroll shadow ── */
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
+
+    /* ── Accordion ── */
+    document.querySelectorAll('.acc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const body    = btn.nextElementSibling;
+            const chevron = btn.querySelector('.acc-chevron');
+            const isOpen  = body.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+            document.querySelectorAll('.acc-chevron').forEach(c => c.classList.remove('open'));
+
+            if (!isOpen) {
+                body.classList.add('open');
+                chevron.classList.add('open');
+            }
+        });
+    });
+
+    /* ── Scroll reveal ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                revealObserver.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── Progress bars ── */
+    const progressObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const target = e.target.dataset.width;
+                e.target.style.width = target;
+                progressObserver.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.progress-fill').forEach(el => progressObserver.observe(el));
+
+    /* ── Animated counters ── */
+    function animateCounter(el, target, duration = 1500) {
+        const start = performance.now();
+        const update = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(eased * target);
+            if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const target = parseInt(e.target.dataset.count, 10);
+                animateCounter(e.target, target);
+                counterObserver.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    /* ── Smooth scroll ── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const id = a.getAttribute('href');
+            if (id === '#') return;
+            const target = document.querySelector(id);
+            if (target) {
+                e.preventDefault();
+                const navH = document.getElementById('navbar').offsetHeight;
+                const top  = target.getBoundingClientRect().top + window.scrollY - navH - 16;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
